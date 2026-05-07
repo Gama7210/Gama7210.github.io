@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edgar Gamiño — Full-Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #1e1e2e;
+    --accent: #4f8ef7;
+    --accent2: #7c3aed;
+    --green: #22c55e;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(10,10,15,0.8);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--green);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted);
+    margin: 1.5rem 0 2.5rem;
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 0.875rem 2rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #3b7de8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(79,142,247,0.3);
+  }
+
+  .btn-outline {
+    padding: 0.875rem 2rem;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* GLOW ORBS */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb-1 {
+    width: 400px; height: 400px;
+    background: rgba(79,142,247,0.08);
+    top: 10%; right: -100px;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .orb-2 {
+    width: 300px; height: 300px;
+    background: rgba(124,58,237,0.06);
+    bottom: 10%; right: 10%;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    font-family: var(--mono);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* PROJECTS GRID */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(79,142,247,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .project-card.featured::before { opacity: 1; }
+
+  .project-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    margin-bottom: 0.75rem;
+  }
+
+  .tag-featured { background: rgba(79,142,247,0.15); color: var(--accent); }
+  .tag-fullstack { background: rgba(124,58,237,0.15); color: #a78bfa; }
+  .tag-mobile { background: rgba(34,197,94,0.15); color: var(--green); }
+  .tag-ai { background: rgba(251,191,36,0.15); color: #fbbf24; }
+  .tag-design { background: rgba(236,72,153,0.15); color: #f472b6; }
+
+  .project-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    font-family: var(--sans);
+    font-weight: 400;
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .tech-pill {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .proj-link {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: opacity 0.2s;
+  }
+
+  .proj-link:hover { opacity: 0.7; }
+
+  .featured-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.8;
+    overflow: hidden;
+  }
+
+  .code-line { display: flex; gap: 1rem; }
+  .code-num { color: var(--border); min-width: 1.5rem; text-align: right; }
+  .code-green { color: var(--green); }
+  .code-blue { color: var(--accent); }
+  .code-purple { color: #a78bfa; }
+  .code-yellow { color: #fbbf24; }
+  .code-white { color: var(--text); }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .skill-item {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .skill-item:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.4rem;
+    top: 0.4rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-role {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.1rem;
+  }
+
+  .timeline-company {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-desc {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+
+  .contact-email {
+    font-family: var(--mono);
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--accent);
+    text-decoration: none;
+    display: block;
+    margin: 1.5rem 0;
+    transition: opacity 0.2s;
+  }
+
+  .contact-email:hover { opacity: 0.7; }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .social-link {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .social-link:hover { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.2s; }
+  .fade-up:nth-child(3) { animation-delay: 0.3s; }
+  .fade-up:nth-child(4) { animation-delay: 0.4s; }
+
+  /* AVAILABILITY BADGE */
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 100px;
+    padding: 0.35rem 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--green);
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+  }
+
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  @media (max-width: 700px) {
+    .project-card.featured {
+      grid-template-columns: 1fr;
+    }
+    .featured-visual { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">eg.dev</span>
+  <ul class="nav-links">
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative; overflow:hidden;">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="availability fade-up">
+        <span class="dot"></span>
+        Disponible para trabajo remoto & presencial
+      </div>
+      <div class="hero-tag fade-up">Full-Stack Developer Jr</div>
+      <h1 class="fade-up">Edgar<br><span>Gamiño</span></h1>
+      <p class="hero-sub fade-up">
+        Construyo aplicaciones web seguras y de alto rendimiento con React, Node.js y MySQL.
+        23 proyectos en producción. Especializado en mensajería en tiempo real, IA y ciberseguridad web.
+      </p>
+      <div class="hero-ctas fade-up">
+        <a href="#proyectos" class="btn-primary">Ver proyectos →</a>
+        <a href="https://github.com/Gama7210" target="_blank" class="btn-outline">GitHub ↗</a>
+        <a href="mailto:edgargaminocuevas@gmail.com" class="btn-outline">Contactar</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">23</div>
+      <div class="stat-label">Proyectos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Años experiencia</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Empresas</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Certificaciones</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="section-label">// proyectos destacados</div>
+  <h2 class="section-title">Lo que he construido</h2>
+
+  <div class="projects-grid">
+
+    <!-- FEATURED: Chat App -->
+    <div class="project-card featured">
+      <div>
+        <span class="project-tag tag-featured">⭐ Proyecto Principal</span>
+        <div class="project-title">Chat App Seguro</div>
+        <p class="project-desc">
+          Plataforma de mensajería en tiempo real tipo WhatsApp con cifrado AES-256 end-to-end,
+          autenticación JWT, grupos de 50+ usuarios simultáneos, login biométrico y disponible
+          como APK Android nativo vía Capacitor.
+        </p>
+        <div class="tech-stack">
+          <span class="tech-pill">React/Vite</span>
+          <span class="tech-pill">Node.js</span>
+          <span class="tech-pill">Socket.io</span>
+          <span class="tech-pill">MySQL</span>
+          <span class="tech-pill">AES-256</span>
+          <span class="tech-pill">JWT</span>
+          <span class="tech-pill">Capacitor</span>
+          <span class="tech-pill">Groq AI</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Gama7210/chat_app" target="_blank" class="proj-link">→ Ver repositorio</a>
+        </div>
+      </div>
+      <div class="featured-visual">
+        <div class="code-line"><span class="code-num">1</span><span class="code-green">// chat_app/server/index.js</span></div>
+        <div class="code-line"><span class="code-num">2</span><span></span></div>
+        <div class="code-line"><span class="code-num">3</span><span class="code-blue">const</span> <span class="code-white"> io = require(</span><span class="code-yellow">'socket.io'</span><span class="code-white">)(server);</span></div>
+        <div class="code-line"><span class="code-num">4</span><span class="code-blue">const</span> <span class="code-white"> aes = require(</span><span class="code-yellow">'aes-256-gcm'</span><span class="code-white">);</span></div>
+        <div class="code-line"><span class="code-num">5</span><span></span></div>
+        <div class="code-line"><span class="code-num">6</span><span class="code-purple">io</span><span class="code-white">.on(</span><span class="code-yellow">'connection'</span><span class="code-white">, (socket) => {'{}'}</span></div>
+        <div class="code-line"><span class="code-num">7</span><span class="code-white">  socket.on(</span><span class="code-yellow">'message'</span><span class="code-white">, async (data) => {'{}'}</span></div>
+        <div class="code-line"><span class="code-num">8</span><span class="code-blue">    const</span><span class="code-white"> encrypted = aes</span></div>
+        <div class="code-line"><span class="code-num">9</span><span class="code-white">      .encrypt(data.content);</span></div>
+        <div class="code-line"><span class="code-num">10</span><span class="code-white">    io.to(data.room)</span></div>
+        <div class="code-line"><span class="code-num">11</span><span class="code-white">      .emit(</span><span class="code-yellow">'message'</span><span class="code-white">, encrypted);</span></div>
+        <div class="code-line"><span class="code-num">12</span><span class="code-white">  });</span></div>
+        <div class="code-line"><span class="code-num">13</span><span class="code-white">});</span></div>
+      </div>
+    </div>
+
+    <!-- Consultoria Diseño Web -->
+    <div class="project-card">
+      <span class="project-tag tag-fullstack">Full-Stack</span>
+      <div class="project-title">Consultoría Diseño Web</div>
+      <p class="project-desc">
+        Plataforma web completa para agencia de diseño con panel de administración, sistema de solicitudes,
+        base de datos SQLite y autenticación. Construida con Next.js y TypeScript.
+      </p>
+      <div class="tech-stack">
+        <span class="tech-pill">Next.js</span>
+        <span class="tech-pill">TypeScript</span>
+        <span class="tech-pill">Tailwind CSS</span>
+        <span class="tech-pill">SQLite</span>
+        <span class="tech-pill">Node.js</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Gama7210/consultoria_diseno_web" target="_blank" class="proj-link">→ Ver repositorio</a>
+      </div>
+    </div>
+
+    <!-- EduTech -->
+    <div class="project-card">
+      <span class="project-tag tag-fullstack">EdTech</span>
+      <div class="project-title">EduTech Platform</div>
+      <p class="project-desc">
+        Plataforma educativa interactiva con gestión de cursos, seguimiento de progreso de estudiantes
+        y panel de administración para instructores.
+      </p>
+      <div class="tech-stack">
+        <span class="tech-pill">React</span>
+        <span class="tech-pill">Node.js</span>
+        <span class="tech-pill">MySQL</span>
+        <span class="tech-pill">Express</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Gama7210/edutech" target="_blank" class="proj-link">→ Ver repositorio</a>
+      </div>
+    </div>
+
+    <!-- Melodia -->
+    <div class="project-card">
+      <span class="project-tag tag-ai">🎵 Música</span>
+      <div class="project-title">Práctica Melodía</div>
+      <p class="project-desc">
+        Plataforma de música tipo Spotify con streaming de audio, listas de reproducción personalizadas,
+        sistema de autenticación y diseño responsive.
+      </p>
+      <div class="tech-stack">
+        <span class="tech-pill">React</span>
+        <span class="tech-pill">Node.js</span>
+        <span class="tech-pill">MongoDB</span>
+        <span class="tech-pill">APIs REST</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Gama7210/practica_melodia" target="_blank" class="proj-link">→ Ver repositorio</a>
+      </div>
+    </div>
+
+    <!-- Gamino Pro -->
+    <div class="project-card">
+      <span class="project-tag tag-design">Portfolio</span>
+      <div class="project-title">Gamiño Pro</div>
+      <p class="project-desc">
+        Sitio web profesional personal con presentación de servicios, portafolio integrado
+        y formulario de contacto funcional.
+      </p>
+      <div class="tech-stack">
+        <span class="tech-pill">React</span>
+        <span class="tech-pill">CSS3</span>
+        <span class="tech-pill">JavaScript</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Gama7210/gamino-pro" target="_blank" class="proj-link">→ Ver repositorio</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top:2.5rem;">
+    <a href="https://github.com/Gama7210?tab=repositories" target="_blank" class="btn-outline">
+      Ver los 23 proyectos en GitHub ↗
+    </a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--surface); max-width:100%; padding:5rem 2rem; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">// habilidades técnicas</div>
+    <h2 class="section-title">Stack tecnológico</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-list">
+          <span class="skill-item">React</span>
+          <span class="skill-item">Vite</span>
+          <span class="skill-item">JavaScript ES6+</span>
+          <span class="skill-item">TypeScript</span>
+          <span class="skill-item">HTML5</span>
+          <span class="skill-item">CSS3</span>
+          <span class="skill-item">Tailwind CSS</span>
+          <span class="skill-item">Next.js</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Backend</div>
+        <div class="skill-list">
+          <span class="skill-item">Node.js</span>
+          <span class="skill-item">Express.js</span>
+          <span class="skill-item">APIs REST</span>
+          <span class="skill-item">Socket.io</span>
+          <span class="skill-item">JWT</span>
+          <span class="skill-item">WebSockets</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Bases de Datos</div>
+        <div class="skill-list">
+          <span class="skill-item">MySQL</span>
+          <span class="skill-item">MongoDB</span>
+          <span class="skill-item">SQL Server</span>
+          <span class="skill-item">SQLite</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Seguridad & Mobile</div>
+        <div class="skill-list">
+          <span class="skill-item">AES-256</span>
+          <span class="skill-item">HTTPS/TLS</span>
+          <span class="skill-item">Hacking Ético</span>
+          <span class="skill-item">Kotlin</span>
+          <span class="skill-item">.NET MAUI</span>
+          <span class="skill-item">Capacitor</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">IA & Herramientas</div>
+        <div class="skill-list">
+          <span class="skill-item">Groq API</span>
+          <span class="skill-item">LLaMA 3.3</span>
+          <span class="skill-item">Git / GitHub</span>
+          <span class="skill-item">Postman</span>
+          <span class="skill-item">VS Code</span>
+          <span class="skill-item">Scrum</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Infraestructura IT</div>
+        <div class="skill-list">
+          <span class="skill-item">Redes LAN/WAN</span>
+          <span class="skill-item">Windows Server</span>
+          <span class="skill-item">Soporte técnico</span>
+          <span class="skill-item">Helpdesk</span>
+          <span class="skill-item">Hardware móvil</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="section-label">// trayectoria</div>
+  <h2 class="section-title">Experiencia profesional</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">2025 – 2026</div>
+      <div class="timeline-role">Desarrollador Web & Soporte IT</div>
+      <div class="timeline-company">Escuela Preparatoria Oficial No. 306</div>
+      <div class="timeline-desc">Desarrollé y desplegué sitio web institucional para 200+ alumnos. Configuré infraestructura de red y brindé soporte técnico a más de 20 equipos.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2025</div>
+      <div class="timeline-role">Desarrollador Full-Stack Jr</div>
+      <div class="timeline-company">Aspal</div>
+      <div class="timeline-desc">Desarrollo de funcionalidades web con Node.js y JavaScript. Automatización de procesos internos reduciendo tiempos operativos ~40%.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2025</div>
+      <div class="timeline-role">Técnico en Infraestructura IT</div>
+      <div class="timeline-company">Química Delta</div>
+      <div class="timeline-desc">Configuración de servidores Windows, administración de bases de datos SQL Server y mantenimiento de redes corporativas LAN/WAN.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2022 – Actualidad</div>
+      <div class="timeline-role">Fundador & Técnico</div>
+      <div class="timeline-company">El Taller de Gamiño</div>
+      <div class="timeline-desc">Negocio propio de reparación y desbloqueo de dispositivos móviles con 3+ años de operación. Atención a 20+ clientes mensuales. Gestión autónoma completa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contacto">
+  <div class="contact-inner">
+    <div class="section-label" style="text-align:center;">// disponible ahora</div>
+    <h2 style="font-size:clamp(1.75rem,4vw,2.5rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:0.75rem;">
+      ¿Tienes un proyecto?
+    </h2>
+    <p style="color:var(--muted); font-size:0.95rem; line-height:1.7;">
+      Estoy buscando nuevas oportunidades — remoto o presencial en EDOMEX/CDMX.
+      No dudes en escribirme.
+    </p>
+    <a href="mailto:edgargaminocuevas@gmail.com" class="contact-email">
+      edgargaminocuevas@gmail.com
+    </a>
+    <div class="social-links">
+      <a href="https://github.com/Gama7210" target="_blank" class="social-link">
+        ↗ GitHub
+      </a>
+      <a href="tel:+525552524633" class="social-link">
+        ✆ +52 55 5252 4633
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span style="color:var(--accent);">Edgar Gamiño Cuevas</span> — Full-Stack Developer Jr &nbsp;·&nbsp; Estado de México, México &nbsp;·&nbsp; 2026
+</footer>
+
+</body>
+</html>
